@@ -6,26 +6,30 @@
 <title>Weer · Rotterdam</title>
 <style>
   :root {
-    --bg: #0e100f;
+    --bg: #11133a;
     --bar: transparent;
-    --card: #23272b;                         /* solid card colour (chart dots etc.) */
-    --card-bg: radial-gradient(120% 80% at 25% 15%, rgba(52, 96, 118, .32), transparent 60%), linear-gradient(180deg, #2c3034 0%, #1a1c20 100%);
-    --edge: rgba(255, 255, 255, .05);
-    --line: #26303a;
-    --grid: rgba(255, 255, 255, .06);
-    --text: #eef2f6;
-    --muted: #8a96a3;
-    --blue: #3d9cf5;                         /* main accent: lines, tags, highlights */
-    --sky: #f4f7fa;                          /* big values (white, like the reference) */
-    --red: #f5c242;                          /* temperature / feels like (warm yellow) */
-    --purple: #5ac8fa;                       /* rain / dew point (cyan) */
-    --amber: #f5c242;
+    --card: #2a2d5e;                         /* solid card colour (chart dots etc.) */
+    --card-bg: linear-gradient(155deg, rgba(255, 255, 255, .13) 0%, rgba(255, 255, 255, .05) 55%, rgba(255, 255, 255, .03) 100%);
+    --edge: rgba(255, 255, 255, .14);
+    --line: #2b3066;
+    --grid: rgba(255, 255, 255, .07);
+    --text: #f1f3ff;
+    --muted: #9ea6d0;
+    --blue: #5fd4e6;                         /* main accent (cyan) */
+    --violet: #7c6cf5;
+    --mint: #5ff0c8;
+    --sky: #ffffff;                          /* big values */
+    --red: #b39dff;                          /* feels like (soft violet) */
+    --purple: #5fe3d0;                       /* rain / dew point (teal) */
+    --amber: #ffb84d;
     --u: min(1vw, 1.75vh);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { height: 100%; color: var(--text); overflow: hidden; }
   html { background: var(--bg); }
-  body { background: var(--bg); }
+  body { background: radial-gradient(900px 600px at 85% 105%, rgba(45, 95, 160, .35), transparent 60%),
+                     radial-gradient(800px 500px at 10% -10%, rgba(110, 90, 220, .22), transparent 60%),
+                     linear-gradient(160deg, #121540 0%, #161a48 55%, #13234a 100%); }
   html.kiosk, html.kiosk body { cursor: none; }
   body {
     font-family: "Roboto", "Noto Sans", "Segoe UI", "DejaVu Sans", system-ui, sans-serif;
@@ -37,7 +41,7 @@
   .topbar { background: var(--bar); display: flex; align-items: center; gap: calc(var(--u)*2.4);
     padding: calc(var(--u)*.9) calc(var(--u)*2); border-bottom: 1px solid var(--edge); }
   .tab { font-size: calc(var(--u)*1.6); font-weight: 500; color: var(--muted); letter-spacing: .03em; }
-  .tab.on { color: var(--text); border-bottom: 2px solid var(--blue); padding-bottom: calc(var(--u)*.35); }
+  .tab.on { color: var(--text); border-bottom: 2px solid transparent; border-image: linear-gradient(90deg, var(--violet), var(--blue), var(--mint)) 1; padding-bottom: calc(var(--u)*.35); }
   .topbar .grow { flex: 1; }
   .topbar .date { color: var(--muted); font-size: calc(var(--u)*1.6); }
   .topbar .clock { font-size: calc(var(--u)*2.4); font-variant-numeric: tabular-nums; font-weight: 400; }
@@ -47,8 +51,9 @@
     grid-template-rows: minmax(0, 2.1fr) minmax(0, 1fr);
     gap: calc(var(--u)*1); padding: calc(var(--u)*1) calc(var(--u)*1) calc(var(--u)*2.2); }
   .col1 { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: calc(var(--u)*1); min-height: 0; }
-  .card { background: var(--card-bg); border: 1px solid var(--edge); border-radius: calc(var(--u)*1.6); padding: calc(var(--u)*1.2) calc(var(--u)*1.5);
-    min-height: 0; min-width: 0; display: flex; flex-direction: column; box-shadow: 0 8px 24px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.04); }
+  .card { background: var(--card-bg); border: 1px solid var(--edge); border-radius: calc(var(--u)*1.6);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); padding: calc(var(--u)*1.2) calc(var(--u)*1.5);
+    min-height: 0; min-width: 0; display: flex; flex-direction: column; box-shadow: 0 10px 30px rgba(5, 8, 40, .45), inset 0 1px 0 rgba(255,255,255,.08); }
   .title { font-size: calc(var(--u)*1.75); font-weight: 500; color: var(--text); opacity: .85; }
 
   /* forecast card */
@@ -96,9 +101,9 @@
   html.kiosk .day-btn { cursor: none; }
 
   /* day detail overlay */
-  #day { position: fixed; inset: 0; background: rgba(0,0,0,.6); display: none; align-items: center; justify-content: center; z-index: 10; }
+  #day { position: fixed; inset: 0; background: rgba(8, 10, 40, .55); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; z-index: 10; }
   #day.open { display: flex; }
-  .dbox { background: var(--card-bg), var(--bg); border: 1px solid var(--edge); border-radius: calc(var(--u)*1.2); width: min(92vw, calc(var(--u)*95)); height: min(88vh, calc(var(--u)*58));
+  .dbox { background: var(--card-bg), linear-gradient(160deg, #1a1d52, #15204a); border: 1px solid var(--edge); border-radius: calc(var(--u)*1.2); width: min(92vw, calc(var(--u)*95)); height: min(88vh, calc(var(--u)*58));
     padding: calc(var(--u)*2) calc(var(--u)*2.4); display: grid; grid-template-rows: auto auto minmax(0, 1fr); gap: calc(var(--u)*1.4); box-shadow: 0 10px 40px rgba(0,0,0,.6); }
   .dhead { display: flex; align-items: center; gap: calc(var(--u)*1.6); }
   .dhead .di { font-size: calc(var(--u)*6); line-height: 1; }
@@ -109,7 +114,7 @@
   .dhead .dtemp .lo { color: var(--muted); font-size: .7em; margin-left: .3em; }
   .dhead .x { font-size: calc(var(--u)*3); color: var(--muted); cursor: pointer; padding: 0 calc(var(--u)*.6); align-self: flex-start; }
   .dstats { display: grid; grid-template-columns: repeat(4, 1fr); gap: calc(var(--u)*1); }
-  .dstats > div { background: rgba(255,255,255,.04); border: 1px solid var(--edge); border-radius: calc(var(--u)*.8); padding: calc(var(--u)*1) calc(var(--u)*1.2); min-width: 0; }
+  .dstats > div { background: rgba(255,255,255,.06); border: 1px solid var(--edge); border-radius: calc(var(--u)*.8); padding: calc(var(--u)*1) calc(var(--u)*1.2); min-width: 0; }
   .dstats .v { font-size: calc(var(--u)*2.4); color: var(--sky); white-space: nowrap; font-variant-numeric: tabular-nums; }
   .dstats .v small { font-size: .55em; }
   .dstats .l { font-size: calc(var(--u)*1.25); opacity: .8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -270,7 +275,19 @@ function chart(el, opt) {
   const pad = (hi - lo) * .08; hi += pad; if (opt.yMin === undefined) lo -= pad;
   const x = i => pl + (n === 1 ? 0 : i * (W - pl - pr) / (n - 1));
   const y = v => pt + (hi - v) / (hi - lo) * (H - pt - pb);
-  let s = "";
+  const id = el.id || "c";
+  let s = `<defs>
+    <linearGradient id="gl-${id}" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#7c6cf5"/><stop offset=".55" stop-color="#4fb4f0"/><stop offset="1" stop-color="#5ff0c8"/></linearGradient>
+    <linearGradient id="ga-${id}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#5fd4e6" stop-opacity=".28"/><stop offset="1" stop-color="#7c6cf5" stop-opacity="0"/></linearGradient>
+    <linearGradient id="gb-${id}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#5ff0c8"/><stop offset=".5" stop-color="#4fb4f0"/><stop offset="1" stop-color="#7c6cf5"/></linearGradient>
+    <linearGradient id="gt-${id}" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#7c6cf5"/><stop offset="1" stop-color="#4fb4f0"/></linearGradient>
+  </defs>`;
+  const col = c => c === "grad" ? `url(#gl-${id})` : c;
+  // smooth line through points (Catmull-Rom -> Bezier)
+  const curve = p => { if (p.length < 2) return ""; let d = `M${p[0][0]},${p[0][1]}`;
+    for (let i = 0; i < p.length - 1; i++) { const a = p[i - 1] || p[i], b = p[i], c = p[i + 1], e = p[i + 2] || c;
+      d += ` C${b[0] + (c[0] - a[0]) / 6},${b[1] + (c[1] - a[1]) / 6} ${c[0] - (e[0] - b[0]) / 6},${c[1] - (e[1] - b[1]) / 6} ${c[0]},${c[1]}`; }
+    return d; };
   // y grid / labels (5 lines)
   const inner = H - pt - pb, steps = inner < fs * 3.2 ? 1 : inner < fs * 7 ? 2 : 4;
   for (let k = 0; k <= steps; k++) {
@@ -295,15 +312,16 @@ function chart(el, opt) {
     if (se.bars) {
       const bw = Math.max(2, (W - pl - pr) / n * .7);
       se.v.forEach((v, i) => { if (num(v) && v > 0) {
-        s += `<rect x="${x(i) - bw / 2}" y="${y(v)}" width="${bw}" height="${Math.max(1.5, y(lo) - y(v))}" fill="${se.color}" opacity="${num(opt.nowIdx) && i > opt.nowIdx ? .55 : .95}"/>`; } });
+        s += `<rect x="${x(i) - bw / 2}" y="${y(v)}" width="${bw}" height="${Math.max(1.5, y(lo) - y(v))}" rx="${Math.min(bw / 2, 6)}" fill="${se.color === "grad" ? `url(#gb-${id})` : se.color}" opacity="${num(opt.nowIdx) && i > opt.nowIdx ? .6 : 1}"/>`; } });
       return;
     }
     const pts = se.v.map((v, i) => num(v) ? [x(i), y(v)] : null);
-    const path = (a, b) => pts.slice(a, b + 1).filter(Boolean).map(p => p.join(",")).join(" ");
-    const cut = num(opt.nowIdx) ? opt.nowIdx : n - 1;
-    if (se.fill) s += `<polygon points="${x(0)},${y(lo)} ${path(0, n - 1)} ${x(n - 1)},${y(lo)}" fill="${se.color}" opacity=".12"/>`;
-    s += `<polyline points="${path(0, cut)}" fill="none" stroke="${se.color}" stroke-width="${se.width || 2}" stroke-linejoin="round"/>`;
-    if (cut < n - 1) s += `<polyline points="${path(cut, n - 1)}" fill="none" stroke="${se.color}" stroke-width="${se.width || 2}" stroke-dasharray="5 4" opacity=".7"/>`;
+    const seg = (a, b) => pts.slice(a, b + 1).filter(Boolean);
+    const cut = num(opt.nowIdx) ? opt.nowIdx : n - 1, all = seg(0, n - 1);
+    const glow = se.color === "grad" ? ` style="filter: drop-shadow(0 0 4px rgba(95, 212, 230, .55))"` : "";
+    if (se.fill && all.length > 1) s += `<path d="${curve(all)} L${all[all.length - 1][0]},${y(lo)} L${all[0][0]},${y(lo)} Z" fill="${se.color === "grad" ? `url(#ga-${id})` : se.color}" ${se.color === "grad" ? "" : 'opacity=".12"'}/>`;
+    s += `<path d="${curve(seg(0, cut))}" fill="none" stroke="${col(se.color)}" stroke-width="${se.width || 2}" stroke-linecap="round"${glow}/>`;
+    if (cut < n - 1) s += `<path d="${curve(seg(cut, n - 1))}" fill="none" stroke="${col(se.color)}" stroke-width="${se.width || 2}" stroke-dasharray="5 5" stroke-linecap="round" opacity=".65"/>`;
   });
   // min / max markers on the marked series (HA style blue tags)
   if (opt.mark !== undefined) {
@@ -312,8 +330,8 @@ function chart(el, opt) {
       const txt = v[i].toFixed(opt.dec ?? 1), tw = fs * .62 * txt.length + fs * .8, th = fs * 1.35;
       const cx = Math.min(Math.max(x(i), pl + tw / 2), W - pr - tw / 2), cy = y(v[i]);
       const ty = above ? cy - th - fs * .55 : cy + fs * .55;
-      return `<circle cx="${x(i)}" cy="${cy}" r="${fs * .38}" fill="var(--card)" stroke="var(--blue)" stroke-width="2"/>`
-        + `<rect x="${cx - tw / 2}" y="${ty}" width="${tw}" height="${th}" rx="2" fill="var(--blue)"/>`
+      return `<circle cx="${x(i)}" cy="${cy}" r="${fs * .36}" fill="#fff" stroke="var(--blue)" stroke-width="2"/>`
+        + `<rect x="${cx - tw / 2}" y="${ty}" width="${tw}" height="${th}" rx="${th / 2}" fill="url(#gt-${id})"/>`
         + `<text x="${cx}" y="${ty + th * .74}" text-anchor="middle" font-size="${fs}" fill="#fff">${txt}</text>`;
     };
     if (val.length && Math.max(...val) - Math.min(...val) > 1e-9) {
@@ -370,27 +388,27 @@ function render() {
   $("v-feel").innerHTML = unit(fmt(cur.feel, 1), "°C");
   $("v-dew").innerHTML = unit(fmt(sl("dew_point_2m")[ni], 1), "°C");
   chart($("c-temp"), { times, nowIdx: ni, dec: 1, mark: 0, series: [
-    { v: sl("temperature_2m"), color: "var(--red)", width: 2.2 },
-    { v: sl("dew_point_2m"), color: "var(--purple)", width: 1.6 } ] });
+    { v: sl("temperature_2m"), color: "grad", width: 2.6 },
+    { v: sl("dew_point_2m"), color: "rgba(95, 227, 208, .55)", width: 1.4 } ] });
 
   // wind
   $("v-wind").innerHTML = unit(fmt(cur.wind, 0), "km/h");
   $("l-wind").textContent = `${compass(cur.dir)} · ${num(st?.windspeedBft) ? st.windspeedBft : beaufort(cur.wind)} Bft`;
   $("v-gust").innerHTML = unit(fmt(cur.gust, 0), "km/h");
   chart($("c-wind"), { times, nowIdx: ni, dec: 0, mark: 1, markMin: false, yMin: 0, minSpan: 10, series: [
-    { v: sl("wind_speed_10m"), color: "var(--blue)", width: 2, fill: true },
-    { v: sl("wind_gusts_10m"), color: "var(--sky)", width: 1.2 } ] });
+    { v: sl("wind_speed_10m"), color: "grad", width: 2.4, fill: true },
+    { v: sl("wind_gusts_10m"), color: "rgba(179, 157, 255, .6)", width: 1.3 } ] });
 
   // pressure
   const pr = sl("pressure_msl"), tr = num(pr[ni]) && num(pr[ni - 3]) ? pr[ni] - pr[ni - 3] : null;
   $("v-pres").innerHTML = unit(fmt(cur.pres, 0), "hPa");
   $("v-trend").innerHTML = num(tr) ? unit(`${tr > 0.3 ? "↗" : tr < -0.3 ? "↘" : "→"} ${tr > 0 ? "+" : ""}${tr.toFixed(1)}`, "hPa") : "–";
-  chart($("c-pres"), { times, nowIdx: ni, dec: 0, mark: 0, minSpan: 4, series: [{ v: pr, color: "var(--blue)", width: 2 }] });
+  chart($("c-pres"), { times, nowIdx: ni, dec: 0, mark: 0, minSpan: 4, series: [{ v: pr, color: "grad", width: 2.4, fill: true }] });
 
   // humidity
   $("v-hum").innerHTML = unit(fmt(cur.hum, 0), "%");
   $("v-cloud").innerHTML = unit(fmt(c.cloud_cover, 0), "%");
-  chart($("c-hum"), { times, nowIdx: ni, dec: 0, mark: 0, minSpan: 10, series: [{ v: sl("relative_humidity_2m"), color: "var(--blue)", width: 2 }] });
+  chart($("c-hum"), { times, nowIdx: ni, dec: 0, mark: 0, minSpan: 10, series: [{ v: sl("relative_humidity_2m"), color: "grad", width: 2.4, fill: true }] });
 
   // rain: next 2 hours (Buienradar 5-min nowcast, fall back to Open-Meteo 15-min)
   $("v-rain24").innerHTML = unit(fmt(cur.rain24, 1), "mm");
@@ -411,7 +429,7 @@ function render() {
   const rtimes = rt.map(t => t.length === 5 ? `2000-01-01T${t}` : t);
   chart($("c-rain"), { times: rtimes, dec: 1, yMin: 0, minSpan: 1, mark: 0, markMin: false,
     labelFn: (i) => i % Math.ceil(rt.length / ($("c-rain").clientWidth < 260 ? 3 : 5)) === 0,
-    series: [{ v: rv, color: "var(--purple)", bars: true }] });
+    series: [{ v: rv, color: "grad", bars: true }] });
 }
 
 // ============ data loading ============
@@ -540,7 +558,7 @@ function openDay(i) {
       ${stat(`☀ ${hhmm(g("sunrise") || "T--:--")} <small>☾ ${hhmm(g("sunset") || "T--:--")}</small>`, `Zon ${sun} uur · UV ${fmt(g("uv_index_max"), 0)}`)}
     </div>
     <div class="dcharts">
-      <div><div class="title"><span style="color:var(--red)">Temperatuur</span> · <span style="color:var(--sky)">gevoelstemp.</span></div><div class="chart" id="dc-temp"></div></div>
+      <div><div class="title"><span style="color:var(--blue)">Temperatuur</span> · <span style="color:var(--red)">gevoelstemp.</span></div><div class="chart" id="dc-temp"></div></div>
       <div><div class="title">Neerslag (mm per uur)</div><div class="chart" id="dc-rain"></div></div>
     </div>`;
   $("day").classList.add("open");
@@ -548,10 +566,10 @@ function openDay(i) {
   const times = pick("time"), lbl = (k, t) => +t.slice(11, 13) % 3 === 0;
   let nowI = isToday ? times.findIndex(t => t.slice(0, 13) === localNowISO().slice(0, 13)) : undefined; if (nowI < 0) nowI = undefined;
   chart($("dc-temp"), { times, nowIdx: nowI, dec: 1, mark: 0, labelFn: lbl, series: [
-    { v: pick("temperature_2m"), color: "var(--red)", width: 2.4 },
-    { v: pick("apparent_temperature"), color: "var(--sky)", width: 1.4 } ] });
+    { v: pick("temperature_2m"), color: "grad", width: 2.8, fill: true },
+    { v: pick("apparent_temperature"), color: "rgba(179, 157, 255, .7)", width: 1.4 } ] });
   chart($("dc-rain"), { times, nowIdx: nowI, dec: 1, yMin: 0, minSpan: 1, mark: 0, markMin: false, labelFn: (k, t) => +t.slice(11, 13) % 6 === 0,
-    series: [{ v: pick("precipitation"), color: "var(--purple)", bars: true }] });
+    series: [{ v: pick("precipitation"), color: "grad", bars: true }] });
   clearTimeout(dayTimer); dayTimer = setTimeout(closeDay, 60_000);   // back to the dashboard after a minute
 }
 function closeDay() { $("day").classList.remove("open"); clearTimeout(dayTimer); }
